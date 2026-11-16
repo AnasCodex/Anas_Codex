@@ -1,213 +1,173 @@
 import { chromium, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
-
-const url = process.env.QA_URL || "http://127.0.0.1:3000";
-const folder = "qa/career";
+const url = process.env.QA_URL || "http://127.0.0.1:3010";
+const folder = "qa/career-20261116";
 await mkdir(folder, { recursive: true });
-const resumes = JSON.parse(await readFile("src/data/resume-assets.json", "utf8"));
-// Approved record, kept independent of the rendered content module.
-const records = {
-  en: [
-    [
-      "Trust & Build for Information Technology",
-      "Aug 2024 — Oct 2026",
-      "Web Developer",
-      "Freelance · Remote",
-    ],
-    ["Rising Point", "May 2025 — Aug 2026", "Web & E-Commerce Developer", "Freelance · Remote"],
-    ["ATEQANIA", "Mar 2024 — Jun 2026", "Senior Web Developer", "Remote"],
-    ["Jeetroom", "Apr 2024 — Oct 2024", "Next.js Developer", "Part-time · Remote"],
-    [
-      "NQ7GROUP",
-      "Oct 2022 — Feb 2024",
-      "Full Stack Developer",
-      "Full-time · On-site · Sana’a, Yemen",
-    ],
-    [
-      "NERDO for IT and Multimedia Services",
-      "May 2021 — Jun 2023",
-      "Front End Developer",
-      "Freelance · Remote",
-    ],
-    [
-      "Meem Graphics",
-      "Jun 2022 — Oct 2022",
-      "Full Stack Developer",
-      "Full-time · On-site · Sana’a, Yemen",
-    ],
-    [
-      "BlackGem Tech",
-      "Nov 2021 — Sep 2022",
-      "React Developer",
-      "Full-time · On-site · Sana’a, Yemen",
-    ],
+const manifests = JSON.parse(await readFile("src/data/resume-assets.json", "utf8"));
+const data = JSON.parse(await readFile("src/data/career.json", "utf8"));
+// Expected chronology deliberately independent of the rendering helper.
+const company = [
+  ["ATEQANIA", "Mar 2024 - Jun 2026", "مارس ٢٠٢٤ - يونيو ٢٠٢٦", "Part-time"],
+  ["NQ7GROUP", "Oct 2022 - Feb 2024", "أكتوبر ٢٠٢٢ - فبراير ٢٠٢٤", "Full-time"],
+  ["Meem Graphics", "Jun 2022 - Oct 2022", "يونيو ٢٠٢٢ - أكتوبر ٢٠٢٢", "Full-time"],
+  ["BlackGem Tech", "Nov 2021 - 2022", "نوفمبر ٢٠٢١ - ٢٠٢٢", "Full-time"],
+];
+const independent = [
+  [
+    "Trust & Build for Information Technology",
+    "Aug 2024 - Oct 2026",
+    "أغسطس ٢٠٢٤ - أكتوبر ٢٠٢٦",
+    "Freelance",
   ],
-  ar: [
-    ["ثقة وإعمار لتقنية المعلومات", "أغسطس ٢٠٢٤ — أكتوبر ٢٠٢٦", "مطوّر ويب", "عمل مستقل عن بُعد"],
-    ["نقطة نهوض", "مايو ٢٠٢٥ — أغسطس ٢٠٢٦", "مطوّر مواقع ومتاجر إلكترونية", "عمل مستقل عن بُعد"],
-    ["التقنية · ATEQANIA", "مارس ٢٠٢٤ — يونيو ٢٠٢٦", "مطوّر ويب أول", "عن بُعد"],
-    ["جيت روم · Jeetroom", "أبريل ٢٠٢٤ — أكتوبر ٢٠٢٤", "مطوّر Next.js", "دوام جزئي عن بُعد"],
-    ["NQ7GROUP", "أكتوبر ٢٠٢٢ — فبراير ٢٠٢٤", "مطوّر متكامل", "دوام كامل · صنعاء، اليمن"],
-    [
-      "نيردو لتقنية المعلومات والوسائط المتعددة",
-      "مايو ٢٠٢١ — يونيو ٢٠٢٣",
-      "مطوّر واجهات أمامية",
-      "عمل مستقل عن بُعد",
-    ],
-    [
-      "ميم جرافيكس · Meem Graphics",
-      "يونيو ٢٠٢٢ — أكتوبر ٢٠٢٢",
-      "مطوّر متكامل",
-      "دوام كامل · صنعاء، اليمن",
-    ],
-    [
-      "بلاك جيم · BlackGem Tech",
-      "نوفمبر ٢٠٢١ — سبتمبر ٢٠٢٢",
-      "مطوّر React",
-      "دوام كامل · صنعاء، اليمن",
-    ],
+  ["Rising Point", "May 2025 - Aug 2026", "مايو ٢٠٢٥ - أغسطس ٢٠٢٦", "Freelance"],
+  ["Jeetroom", "Apr 2024 - Oct 2024", "أبريل ٢٠٢٤ - أكتوبر ٢٠٢٤", "Part-time"],
+  [
+    "NERDO for IT and Multimedia Services",
+    "May 2021 - Jun 2023",
+    "مايو ٢٠٢١ - يونيو ٢٠٢٣",
+    "Freelance",
   ],
-};
+];
+expect(data.roles.find((r) => r.company.en === "BlackGem Tech").endMonth).toBeNull();
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 const context = await browser.newContext({ reducedMotion: "reduce" });
 const page = await context.newPage();
-const errors = [];
-page.on("pageerror", (error) => errors.push(error.message));
-let checks = 0;
-const pdfLinks = new Set();
+let checks = 1;
+const errors = [],
+  accessibility = [];
+page.on("pageerror", (e) => errors.push(e.message));
+page.on("console", (m) => {
+  if (m.type() === "error") errors.push(m.text());
+});
 try {
-  for (const locale of ["ar", "en"]) {
-    const prefix = locale === "ar" ? "/" : "/en/";
-    for (const width of [390, 1440]) {
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
-      for (const route of ["", "about/", "resume/", "expertise/", "contact/"]) {
-        await page.goto(url + prefix + route);
-        expect(
-          await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
-        ).toBe(true);
-        expect(await page.locator("body").innerText()).not.toMatch(
-          /(?:0?7|٠?٧)\s*\+|\+\s*(?:0?7|٠?٧)|\+967/,
-        );
-        const person = await page
-          .locator('script[type="application/ld+json"]')
-          .evaluateAll((elements) =>
-            elements
-              .map((e) => JSON.parse(e.textContent))
-              .find((data) => data["@type"] === "Person"),
+  for (const locale of ["ar", "en"])
+    for (const theme of ["dark", "light"])
+      for (const width of [390, 820, 1440]) {
+        await page.setViewportSize({ width, height: width === 390 ? 844 : 1000 });
+        const prefix = locale === "ar" ? "/" : "/en/";
+        await page.goto(url + prefix);
+        if ((await page.locator("html").getAttribute("data-theme")) !== theme)
+          await page.locator(".theme-toggle").click();
+        for (const route of [
+          "",
+          "about/",
+          "resume/",
+          "expertise/",
+          "contact/",
+          "projects/luxury-care/",
+          "projects/emad/",
+          "projects/bawsala/",
+        ]) {
+          if (route) await page.goto(url + prefix + route);
+          await page.evaluate(() => document.fonts.ready);
+          expect(await page.locator("html").getAttribute("dir")).toBe(
+            locale === "ar" ? "rtl" : "ltr",
           );
-        expect(person.description).toContain("available immediately");
-        expect(person.description).toContain("5+ years");
-        expect(person).not.toHaveProperty("worksFor");
-        expect(person.telephone).toBe("+966573984094");
-        checks += 6;
-        for (const link of await page
-          .locator('a[href$=".pdf"]')
-          .evaluateAll((a) => a.map((e) => e.getAttribute("href"))))
-          pdfLinks.add(link);
-        if (["", "about/", "resume/"].includes(route)) {
-          const items = page.locator(".journey-item");
-          await expect(items).toHaveCount(8);
-          await expect(page.locator(".journey-note")).toContainText(
-            locale === "ar"
-              ? "غير مرتبط بأي جهة حاليًا ومتاح للعمل فورًا"
-              : "Not currently employed by or engaged with any organization; available immediately",
-          );
-          for (const [index, values] of records[locale].entries()) {
-            for (const [field, selector] of [
-              "h3",
-              ".journey-date p",
-              ".journey-role",
-              ".journey-mode",
-            ].entries()) {
-              await expect(items.nth(index).locator(selector)).toHaveText(values[field]);
-              checks++;
-            }
-          }
-          expect((await items.allInnerTexts()).join("\n")).not.toMatch(
-            /\bPresent\b|\bongoing\b|حتى الآن|حتى الان/i,
-          );
-          await expect(items.nth(2)).toContainText(locale === "ar" ? "١٥" : "15+");
-          await expect(items.nth(4)).toContainText("Figma");
-          checks += 4;
-          if (route === "resume/") {
-            await items.nth(4).scrollIntoViewIfNeeded();
-            await page.screenshot({ path: `${folder}/${locale}-${width}-experience.png` });
-          }
-        }
-        if (route === "about/" || route === "expertise/") {
-          for (const tool of ["Claude", "ChatGPT", "Vibe Coding", "Canva", "Adobe Photoshop"])
-            expect(await page.locator("main").textContent()).toContain(tool);
-          checks += 5;
-        }
-        if (route === "contact/") {
-          await expect(page.locator('a[href="tel:+966573984094"]')).toHaveCount(1);
-          await expect(page.locator('a[href="https://wa.me/967730110440"]')).toHaveCount(1);
           expect(
-            await page.locator('a[href="mailto:anas.coding404@gmail.com"]').count(),
-          ).toBeGreaterThan(0);
-          checks += 3;
-        }
-        if (!route) {
-          await expect(page.locator(".hero-bottom b")).toHaveText("5+");
-          const names = await page.locator(".reel-index strong").allTextContents();
-          expect(names).toEqual(
-            locale === "ar"
-              ? ["ثقة وإعمار", "عماد", "بوصلة", "تجربة ألعاب تفاعلية"]
-              : ["Theqa Technology", "Emad", "Bawsala", "Gaming Experience"],
+            await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1),
+          ).toBe(true);
+          const body = await page.locator("body").innerText();
+          expect(body).not.toMatch(
+            /available immediately|متاح للعمل فور|7\+ years|٧\+|Graphic design|التصميم الجرافيكي|UI\/UX Designer|Sep 2022|سبتمبر ٢٠٢٢/i,
           );
-          for (const [index, slug] of [
-            [2, "bawsala"],
-            [3, "gaming-experience"],
-          ]) {
-            await page.locator(".reel-index button").nth(index).click();
-            const video = page.locator(".reel-preview video");
-            expect(await video.getAttribute("src")).toBeNull();
-            await page.locator(".reel-preview .video-control").click();
-            await expect
-              .poll(() => video.evaluate((v) => v.currentTime > 0 && !v.paused))
-              .toBe(true);
-            await expect(page.locator(".reel-description a")).toHaveAttribute(
-              "href",
-              prefix + "projects/" + slug + "/",
+          const person = await page
+            .locator('script[type="application/ld+json"]')
+            .evaluateAll((es) =>
+              es.map((e) => JSON.parse(e.textContent)).find((x) => x["@type"] === "Person"),
             );
-            await page.screenshot({ path: `${folder}/${locale}-${width}-${slug}.png` });
+          expect(person.name).toBe("Anas Naser Abdulelah Salam");
+          expect(person.jobTitle).toBe("Web & E-Commerce Developer");
+          expect(person.description).toContain("employer-sponsored work authorization");
+          expect(person).not.toHaveProperty("worksFor");
+          expect(person.knowsAbout).not.toContain("Figma");
+          checks += 8;
+          if (["", "about/", "resume/"].includes(route)) {
+            const groups = page.locator(".career-group");
+            await expect(groups).toHaveCount(2);
+            for (const [g, rows] of [company, independent].entries()) {
+              const items = groups.nth(g).locator(".journey-item");
+              await expect(items).toHaveCount(4);
+              for (const [i, [name, enDate, arDate, type]] of rows.entries()) {
+                await expect(items.nth(i).locator("h3")).toHaveText(name);
+                await expect(items.nth(i).locator(".journey-date p")).toHaveText(
+                  locale === "ar" ? arDate : enDate,
+                );
+                if (locale === "en")
+                  await expect(items.nth(i).locator(".journey-mode")).toContainText(type);
+                checks += 3;
+              }
+            }
+            await expect(page.locator(".journey-note")).toContainText(
+              locale === "ar" ? "شهر المغادرة غير مؤكد" : "departure month is unconfirmed",
+            );
+            checks++;
+          }
+          if (route === "resume/") {
+            for (const item of Object.values(manifests))
+              await expect(page.locator(`a[href="${item.path}"]`).first()).toBeVisible();
             checks += 3;
           }
-          await page.locator(".reel-index button").nth(0).click();
-          await expect(page.locator(".reel-preview video")).toHaveCount(0);
-          await page.locator(".capability-row button").nth(9).click();
-          await expect(page.locator(".capability-body:not([hidden])")).toContainText("Claude");
-          await page.locator(".capability-row button").nth(10).click();
-          await expect(page.locator(".capability-body:not([hidden])")).toContainText(
-            "Adobe Photoshop",
-          );
-          checks += 5;
+          if (route === "expertise/") {
+            await page.locator(".capability-row button").last().click();
+            await expect(page.locator(".capability-body:not([hidden])")).toContainText("Figma");
+            await page.locator(".capability-row button").nth(2).click();
+            await expect(page.locator(".capability-body:not([hidden])")).toContainText("Shopify");
+            checks += 2;
+          }
+          if (route === "projects/luxury-care/") {
+            await expect(page.locator(".project-lead")).toContainText(
+              locale === "ar" ? "بيانات المنتجات والأسعار" : "product information and pricing",
+            );
+            checks++;
+          }
+          if (route === "projects/emad/") {
+            await expect(page.locator(".project-lead")).toContainText(
+              locale === "ar" ? "التعريفي" : "informational",
+            );
+            checks++;
+          }
+          if (width === 1440 || (width === 390 && route === "resume/")) {
+            const results = await new AxeBuilder({ page })
+              .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+              .analyze();
+            accessibility.push(
+              ...results.violations.map((v) => ({
+                locale,
+                theme,
+                route,
+                width,
+                id: v.id,
+                nodes: v.nodes.map((n) => n.target),
+              })),
+            );
+          }
+          if (["about/", "resume/", "expertise/", "contact/"].includes(route))
+            await page.screenshot({
+              path: `${folder}/${locale}-${theme}-${width}-${route.replace("/", "")}.png`,
+              fullPage: true,
+            });
         }
       }
-    }
-  }
-  expect([...pdfLinks].sort()).toEqual([
-    "/resume/Anas_Naser_CV_AR.pdf",
-    "/resume/Anas_Naser_CV_EN.pdf",
-  ]);
-  for (const locale of ["AR", "EN"]) {
-    const response = await context.request.get(url + `/resume/Anas_Naser_CV_${locale}.pdf`);
-    expect(response.status()).toBe(200);
-    expect(response.headers()["content-type"]).toContain("application/pdf");
+  for (const item of Object.values(manifests)) {
+    const r = await context.request.get(url + item.path);
+    expect(r.status()).toBe(200);
+    expect(r.headers()["content-type"]).toContain("application/pdf");
     expect(
       createHash("sha256")
-        .update(await response.body())
+        .update(await r.body())
         .digest("hex"),
-    ).toBe(resumes[locale].sha256);
+    ).toBe(item.sha256);
     checks += 3;
   }
   expect(errors).toEqual([]);
+  expect(accessibility).toEqual([]);
   await writeFile(
-    `${folder}/results.json`,
-    JSON.stringify({ url, checks, errors, status: "passed" }, null, 2),
+    folder + "/results.json",
+    JSON.stringify({ checks, errors, accessibility, status: "passed" }, null, 2),
   );
-  console.log(JSON.stringify({ checks, errors, status: "passed" }));
+  console.log(JSON.stringify({ checks, errors, accessibility, status: "passed" }));
 } finally {
   await browser.close();
 }

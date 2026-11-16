@@ -1,6 +1,22 @@
 import { text, categoryLabel, type Locale } from "./i18n";
 import type { Project } from "./content";
+const productDataProjects = new Set(["luxury-care", "eliana"]);
+export const hasProductDataScope = (p: Project) => productDataProjects.has(p.slug);
+export const projectRole = (p: Project, l: Locale) =>
+  hasProductDataScope(p)
+    ? text(l, "بيانات المنتجات والأسعار", "Product information & pricing")
+    : p.slug === "jeetroom"
+      ? text(l, "مطوّر Next.js · دوام جزئي", "Next.js Developer · Part-time")
+      : ["motion-lab", "kripton", "theqa", "emad"].includes(p.slug)
+        ? text(l, "تطوير الموقع بالكامل", "Complete website development")
+        : text(l, "واجهة موثّقة بالصور", "Interface documented in screenshots");
 export function projectSummary(p: Project, l: Locale) {
+  if (hasProductDataScope(p))
+    return text(
+      l,
+      `متجر ${p.name.ar} على سلة. مساهمتي الموثقة هي إدخال بيانات المنتجات والأسعار؛ لا تُنسب لي برمجة المتجر بالكامل.`,
+      `${p.name.en} is a Salla store. My documented contribution is product information and pricing entry; this is not a claim of complete storefront development.`,
+    );
   const copy: Record<string, [string, string]> = {
     "motion-lab": [
       "موشن لاب موقع لوكالة إبداعية. تولّيت تطوير موقعها بالكامل باستخدام WordPress لعرض أعمال الوكالة وخدماتها.",

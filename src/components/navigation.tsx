@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { href, profile, text, type Locale } from "@/lib/i18n";
+import { availabilityShort } from "@/lib/career";
 import { Arrow, Logo } from "./icons";
 import { ThemeToggle } from "./theme-toggle";
 export function Navigation({ locale: l }: { locale: Locale }) {
@@ -80,7 +81,7 @@ export function Navigation({ locale: l }: { locale: Locale }) {
           </Link>
           <span className="header-status">
             <span className="status-dot" />
-            {text(l, "متاح للعمل فورًا", "AVAILABLE IMMEDIATELY")}
+            {availabilityShort(l)}
           </span>
           <div className="header-actions">
             <ThemeToggle locale={l} />

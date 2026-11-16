@@ -22,7 +22,7 @@ export function Home({ locale: l }: { locale: Locale }) {
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-topline container">
             <span className="eyebrow">
-              {text(l, "أنس ناصر — مطوّر ويب إبداعي", "ANAS NASER — CREATIVE DEVELOPER")}
+              {text(l, "أنس ناصر — مطوّر مواقع ومتاجر", "ANAS NASER — WEB & E-COMMERCE DEVELOPER")}
             </span>
             <span className="mono" dir="ltr">
               {text(l, "أعمالي / إصدار 2026", "PORTFOLIO / VOL. 2026")}
@@ -59,8 +59,8 @@ export function Home({ locale: l }: { locale: Locale }) {
                 fetchPriority="high"
                 alt={text(
                   l,
-                  "أنس ناصر — مطوّر أول للمواقع والمتاجر الإلكترونية",
-                  "Anas Naser — Senior Web & E-Commerce Developer",
+                  "أنس ناصر — مطوّر مواقع ومتاجر إلكترونية",
+                  "Anas Naser — Web & E-Commerce Developer",
                 )}
               />
             </picture>
@@ -87,7 +87,7 @@ export function Home({ locale: l }: { locale: Locale }) {
               )}
             </p>
             <span className="mono" dir="ltr">
-              {text(l, "تطوير × تصميم", "DEVELOPMENT × DESIGN")}
+              {text(l, "ويب × تجارة إلكترونية", "WEB × E-COMMERCE")}
             </span>
           </div>
           <a className="hero-cta" href="#selected" data-magnetic>
@@ -305,12 +305,12 @@ export function Home({ locale: l }: { locale: Locale }) {
               ],
               [
                 "03",
-                "alansga",
+                "luxury-care",
                 text(l, "من المنتج إلى الواجهة", "From product to interface"),
                 text(
                   l,
-                  "تخصيص متاجر سلة؛ ويمكن استكشاف واجهة متجر الأنسجة في أرشيف الأعمال.",
-                  "Salla storefront customization. Explore the Alansga store interface in the work archive.",
+                  "إدخال بيانات المنتجات والأسعار في متاجر سلة، ومنها العناية الفاخرة؛ مساهمة في محتوى المتجر، لا ادعاء ببنائه بالكامل.",
+                  "Product information and pricing entry in Salla stores, including Luxury Care; storefront content work, not a claim of complete store development.",
                 ),
                 text(l, "Salla / متاجر إلكترونية", "SALLA / E-COMMERCE"),
               ],

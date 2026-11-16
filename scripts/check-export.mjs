@@ -123,8 +123,8 @@ for (const l of ["ar", "en"])
       }
     }
   }
-for (const l of ["AR", "EN"]) {
-  const name = `Anas_Naser_CV_${l}.pdf`;
+for (const [l, approved] of Object.entries(resumes)) {
+  const name = path.basename(approved.path);
   const hash = async (p) =>
     createHash("sha256")
       .update(await readFile(p))
@@ -135,8 +135,8 @@ for (const l of ["AR", "EN"]) {
   }
   if ((await hash("public/resume/" + name)) !== (await hash("out/resume/" + name)))
     issues.push("Exported CV differs from public asset " + l);
-  if ((await hash("out/resume/" + name)) !== resumes[l].sha256)
-    issues.push("CV differs from approved final career package: " + resumes[l].source);
+  if ((await hash("out/resume/" + name)) !== approved.sha256)
+    issues.push("CV differs from approved final career package: " + approved.source);
 }
 for (const f of [
   "sitemap.xml",

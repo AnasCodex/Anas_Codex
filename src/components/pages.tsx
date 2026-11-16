@@ -8,7 +8,9 @@ import {
   availability,
   aiWorkflow,
   bio,
-  designWorkflow,
+  career,
+  technicalCoordination,
+  commerceExperience,
   featured,
   href,
   projectSummary,
@@ -26,6 +28,7 @@ export { ContactPage } from "./contact";
 import { Capabilities } from "./capabilities";
 import { SkillGroups } from "./skill-badge";
 import { ProjectVideo } from "./project-video";
+import { projectRole, hasProductDataScope } from "@/lib/project-copy";
 
 export function ProjectsPage({ locale: l }: { locale: Locale }) {
   return (
@@ -90,7 +93,15 @@ export function AboutPage({ locale: l }: { locale: Locale }) {
             )}
           </p>
           <p>{aiWorkflow(l)}</p>
-          <p>{designWorkflow(l)}</p>
+          <p>{technicalCoordination(l)}</p>
+          <p>{commerceExperience(l)}</p>
+          <p className="tags">
+            {career.sallaExamples.map((url) => (
+              <a className="text-link" key={url} href={url} target="_blank" rel="noreferrer">
+                {new URL(url).hostname} ↗
+              </a>
+            ))}
+          </p>
           <ButtonLink to={href(l, "resume")} secondary>
             {text(l, "تعرّف على خبرتي", "Explore my experience")}
           </ButtonLink>
@@ -151,23 +162,11 @@ export function Education({ locale: l }: { locale: Locale }) {
       <span className="mono">2021</span>
       <div>
         <h3>{text(l, "بكالوريوس تقنية المعلومات", "Bachelor of Information Technology")}</h3>
-        <p>
-          {text(
-            l,
-            "الجامعة الوطنية اليمنية · تعز، اليمن",
-            "The National University of Yemen · Taiz, Yemen",
-          )}
-        </p>
+        <p>{text(l, career.education.institution.ar, career.education.institution.en)}</p>
       </div>
       <div className="education-languages">
         <span>{text(l, "العربية — اللغة الأم", "Arabic — Native")}</span>
-        <span>
-          {text(
-            l,
-            "الإنجليزية — مستوى مهني في العمل",
-            "English — Professional working proficiency",
-          )}
-        </span>
+        <span>{text(l, career.languages.ar, career.languages.en)}</span>
       </div>
     </div>
   );
@@ -180,7 +179,11 @@ export function ExpertisePage({ locale: l }: { locale: Locale }) {
         locale={l}
         number="03"
         label={text(l, "التخصصات", "EXPERTISE")}
-        title={text(l, "منطق المطوّر. عين المصمّم.", "An engineer's logic. A designer's eye.")}
+        title={text(
+          l,
+          "من متطلبات العمل. إلى تنفيذ واضح.",
+          "From business needs. To working websites.",
+        )}
         description={text(
           l,
           "من تطوير الواجهات والمتاجر إلى تحسين الأداء وربط الخدمات. هذه التخصصات التي أعمل بها.",
@@ -194,7 +197,7 @@ export function ExpertisePage({ locale: l }: { locale: Locale }) {
           <SkillGroups locale={l} />
           <div className="tools-note-copy">
             <p>{aiWorkflow(l)}</p>
-            <p>{designWorkflow(l)}</p>
+            <p>{technicalCoordination(l)}</p>
           </div>
         </div>
       </section>
@@ -215,7 +218,7 @@ export function ResumePage({ locale: l }: { locale: Locale }) {
       <section className="container resume-page">
         <div className="resume-summary">
           <div>
-            <h2>{text(l, "أنس ناصر", "Anas Naser")}</h2>
+            <h2>{career.name[l]}</h2>
             <p>{bio(l)}</p>
             <p>{availability(l)}</p>
             <span>
@@ -227,7 +230,12 @@ export function ResumePage({ locale: l }: { locale: Locale }) {
               {text(l, "السيرة الذاتية العربية", "Arabic resume")} <small>PDF</small>
             </ButtonLink>
             <ButtonLink to="/resume/Anas_Naser_CV_EN.pdf" download secondary>
-              {text(l, "السيرة الذاتية الإنجليزية", "English resume")} <small>PDF</small>
+              {text(l, "السيرة التقنية — الإنجليزية", "Web development resume — English")}{" "}
+              <small>PDF</small>
+            </ButtonLink>
+            <ButtonLink to="/resume/Anas_Naser_Ecommerce_CV_EN.pdf" download secondary>
+              {text(l, "سيرة التجارة الإلكترونية — الإنجليزية", "E-commerce resume — English")}{" "}
+              <small>PDF</small>
             </ButtonLink>
           </div>
         </div>
@@ -318,13 +326,7 @@ export function ProjectDetail({ project: p, locale: l }: { project: Project; loc
           </div>
           <div>
             <span>{text(l, "الدور", "MY ROLE")}</span>
-            <strong>
-              {p.slug === "jeetroom"
-                ? text(l, "مطوّر Next.js", "Next.js Developer")
-                : documented
-                  ? text(l, "تطوير الموقع بالكامل", "Complete website development")
-                  : text(l, "واجهة موثّقة بالصور", "Interface documented in screenshots")}
-            </strong>
+            <strong>{projectRole(p, l)}</strong>
           </div>
           <div>
             <span>{text(l, "المحتوى", "ON DISPLAY")}</span>
@@ -376,23 +378,43 @@ export function ProjectDetail({ project: p, locale: l }: { project: Project; loc
             </h2>
             <p>{projectSummary(p, l)}</p>
             <p>
-              {p.slug === "jeetroom"
+              {text(l, "الأدوات المعروفة", "Known tools")}: {p.category}.{" "}
+              {p.url ? (
+                <a className="text-link" href={p.url} target="_blank" rel="noreferrer">
+                  {text(l, "الرابط العام للمشروع", "Public project link")} ↗
+                </a>
+              ) : (
+                text(
+                  l,
+                  "الصور والتسجيلات أدناه توثّق الواجهة المتاحة.",
+                  "The images and recordings below document the available interface.",
+                )
+              )}
+            </p>
+            <p>
+              {hasProductDataScope(p)
                 ? text(
                     l,
-                    "شمل عملي بدوام جزئي عن بُعد تطوير تطبيقات ويب ديناميكية، والتكامل مع واجهات API وخدمات خارجية، وتحسين أداء الواجهات والتهيئة لمحركات البحث. فترة العمل: أبريل إلى أكتوبر ٢٠٢٤.",
-                    "My part-time remote role covered dynamic web applications, API and third-party integrations, front-end performance, and SEO. Employment period: April to October 2024.",
+                    "الصور تعرض واجهة المتجر؛ نطاق مساهمتي في بيانات المنتجات والأسعار فقط.",
+                    "The screenshots show the storefront; my contribution covers product information and pricing only.",
                   )
-                : documented
+                : p.slug === "jeetroom"
                   ? text(
                       l,
-                      "تولّيت التطوير البرمجي للموقع. توثّق الصور والتسجيلات المتاحة تجربة المشروع وقت تنفيذها، وقد تختلف عن نسخته الحالية.",
-                      "I was responsible for developing the website. The screenshots and any recordings show the project as it was captured; the live site may have changed since.",
+                      "شمل عملي بدوام جزئي عن بُعد تطوير تطبيقات ويب ديناميكية، والتكامل مع واجهات API وخدمات خارجية، وتحسين أداء الواجهات والتهيئة لمحركات البحث. فترة العمل: أبريل إلى أكتوبر ٢٠٢٤.",
+                      "My part-time remote role covered dynamic web applications, API and third-party integrations, front-end performance, and SEO. Employment period: April to October 2024.",
                     )
-                  : text(
-                      l,
-                      "تعرض هذه الصفحة واجهات المشروع كما ظهرت وقت توثيقها. يمكنك استكشاف تفاصيلها في الصور والتسجيلات المتاحة أدناه.",
-                      "This page presents the project as it was captured. Explore its interfaces in the screenshots and any recordings below.",
-                    )}
+                  : documented
+                    ? text(
+                        l,
+                        "تولّيت التطوير البرمجي للموقع. توثّق الصور والتسجيلات المتاحة تجربة المشروع وقت تنفيذها، وقد تختلف عن نسخته الحالية.",
+                        "I was responsible for developing the website. The screenshots and any recordings show the project as it was captured; the live site may have changed since.",
+                      )
+                    : text(
+                        l,
+                        "تعرض هذه الصفحة واجهات المشروع كما ظهرت وقت توثيقها. يمكنك استكشاف تفاصيلها في الصور والتسجيلات المتاحة أدناه.",
+                        "This page presents the project as it was captured. Explore its interfaces in the screenshots and any recordings below.",
+                      )}
             </p>
           </div>
         </div>

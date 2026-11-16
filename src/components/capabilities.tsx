@@ -14,7 +14,8 @@ import {
   Minus,
 } from "lucide-react";
 import { text, type Locale } from "@/lib/i18n";
-import { aiWorkflow, designWorkflow } from "@/lib/workflows";
+import { aiWorkflow } from "@/lib/workflows";
+import { technicalCoordination, commerceExperience } from "@/lib/career";
 const skills = [
   {
     icon: CodeXml,
@@ -38,10 +39,7 @@ const skills = [
     icon: ShoppingBag,
     ar: "المتاجر الإلكترونية",
     en: "E-commerce",
-    copy: [
-      "تخصيص متاجر سلة وWooCommerce، وتنظيم واجهات المنتجات لتجربة تصفح سهلة.",
-      "Salla and WooCommerce customization, with product interfaces designed for clear browsing.",
-    ],
+    copy: [commerceExperience("ar"), commerceExperience("en")],
   },
   {
     icon: Component,
@@ -57,7 +55,7 @@ const skills = [
     ar: "تطوير الواجهات",
     en: "UI development",
     copy: [
-      "تطوير أنظمة واجهات متسقة، ولوحات تحكم، وتجارب عربية وإنجليزية تراعي اتجاه القراءة.",
+      "تنفيذ واجهات متجاوبة ولوحات تحكم وتجارب عربية وإنجليزية تراعي اتجاه القراءة.",
       "Consistent interfaces, dashboards, and Arabic and English experiences that respect reading direction.",
     ],
   },
@@ -105,9 +103,9 @@ const skills = [
   },
   {
     icon: Shapes,
-    ar: "التصميم الجرافيكي ومرئيات الويب",
-    en: "Graphic design & web visuals",
-    copy: [designWorkflow("ar"), designWorkflow("en")],
+    ar: "تنسيق التنفيذ التقني",
+    en: "Technical delivery coordination",
+    copy: [technicalCoordination("ar"), technicalCoordination("en")],
   },
 ];
 export function Capabilities({ locale: l }: { locale: Locale }) {

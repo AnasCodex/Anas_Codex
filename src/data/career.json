@@ -1,0 +1,281 @@
+{
+  "asOf": "2026-11-16",
+  "name": {
+    "ar": "أنس ناصر",
+    "en": "Anas Naser Abdulelah Salam"
+  },
+  "title": {
+    "ar": "مطوّر مواقع ومتاجر إلكترونية",
+    "en": "Web & E-Commerce Developer"
+  },
+  "summary": {
+    "ar": "أنا أنس ناصر، مطوّر مواقع ومتاجر إلكترونية في الرياض، بخبرة تزيد على ٥ سنوات تشمل العمل لدى الشركات والمشاريع المستقلة. طوّرت أكثر من ١٥ موقع WordPress لدى ATEQANIA، ونسّقت تنفيذ الواجهات والربط الخلفي لدى NQ7GROUP. أعمل بـReact وNext.js وWordPress، وأستخدم Claude وChatGPT للمساعدة في البرمجة وتصحيح الأخطاء والنماذج الأولية.",
+    "en": "I'm Anas Naser Abdulelah Salam, a web and e-commerce developer with 5+ years across company roles and freelance projects. Delivered 15+ custom WordPress websites at ATEQANIA and coordinated frontend/backend delivery at NQ7GROUP. I build Arabic/English websites with React, Next.js and WordPress, work with Salla and WooCommerce product information and pricing, and own a personal Shopify store. I use Claude and ChatGPT for coding assistance, debugging and prototyping."
+  },
+  "availability": {
+    "ar": "غير موظف حاليًا. مقيم في الرياض ومتاح للمقابلات والفرص في جميع مناطق السعودية؛ بدء التوظيف مشروط بتصريح العمل ورعاية صاحب العمل.",
+    "en": "Based in Riyadh; currently not employed and available for interviews and opportunities throughout Saudi Arabia. Employment start is subject to employer-sponsored work authorization."
+  },
+  "availabilityShort": {
+    "ar": "متاح للمقابلات",
+    "en": "OPEN TO INTERVIEWS"
+  },
+  "experienceNote": {
+    "ar": "خبرة تزيد على ٥ سنوات تشمل الشركات والمشاريع المستقلة والجزئية. تداخلت بعض الارتباطات المستقلة والجزئية مع وظائف الشركات؛ لا تُجمع مدد الأعمال المتزامنة.",
+    "en": "5+ years across company roles, freelance and part-time projects. Some freelance and part-time engagements ran alongside company roles; overlapping periods are not added together."
+  },
+  "chronology": {
+    "ar": "المسار الوظيفي: BlackGem Tech ثم Meem Graphics ثم NQ7GROUP ثم ATEQANIA. انتهى دور BlackGem قبل بدء Meem في يونيو ٢٠٢٢؛ شهر المغادرة غير مؤكد. الانتقال من Meem إلى NQ7GROUP خلال أكتوبر لا يثبت تداخل أيام العمل.",
+    "en": "Company sequence: BlackGem Tech, then Meem Graphics, NQ7GROUP and ATEQANIA. BlackGem ended before Meem began in Jun 2022; the departure month is unconfirmed. Moving from Meem to NQ7GROUP in Oct does not establish overlapping workdays."
+  },
+  "roles": [
+    {
+      "id": "ateqania",
+      "company": {
+        "ar": "ATEQANIA",
+        "en": "ATEQANIA"
+      },
+      "group": "company",
+      "startMonth": "2024-03",
+      "endMonth": "2026-06",
+      "endYear": 2026,
+      "date": {
+        "ar": "مارس ٢٠٢٤ - يونيو ٢٠٢٦",
+        "en": "Mar 2024 - Jun 2026"
+      },
+      "role": {
+        "ar": "مطوّر ويب أول",
+        "en": "Senior Web Developer"
+      },
+      "mode": {
+        "ar": "دوام جزئي · عن بُعد",
+        "en": "Part-time · Remote"
+      },
+      "description": {
+        "ar": "طوّرت وأطلقت أكثر من ١٥ موقع WordPress مخصصًا، وكيّفت تخطيط الصفحات مع هوية كل عميل ومحتواه. ربطت واجهات API وخدمات خارجية، وتعاونت مع المصممين والمسوقين في التنفيذ والصيانة.",
+        "en": "Developed and launched 15+ custom WordPress websites, adapting page layouts to each client's brand and content requirements. Connected APIs and third-party services and collaborated with designers and marketers on implementation, maintenance and website usability."
+      }
+    },
+    {
+      "id": "nq7group",
+      "company": {
+        "ar": "NQ7GROUP",
+        "en": "NQ7GROUP"
+      },
+      "group": "company",
+      "startMonth": "2022-10",
+      "endMonth": "2024-02",
+      "endYear": 2024,
+      "date": {
+        "ar": "أكتوبر ٢٠٢٢ - فبراير ٢٠٢٤",
+        "en": "Oct 2022 - Feb 2024"
+      },
+      "role": {
+        "ar": "مطوّر متكامل",
+        "en": "Full Stack Developer"
+      },
+      "mode": {
+        "ar": "دوام كامل · اليمن",
+        "en": "Full-time · Yemen"
+      },
+      "description": {
+        "ar": "وزّعت المهام بين مطوري الواجهات الأمامية والخلفية، وتابعت دمج أعمالهم. نسّقت تسليم التصاميم من مساهم تصميم Figma إلى فريق التطوير ومواءمة بنية الصفحات والتنفيذ.",
+        "en": "Coordinated frontend and backend developers: allocated tasks and followed the integration of their work. Coordinated handoff from the Figma design contributor into development; aligned page structure and frontend/backend implementation."
+      }
+    },
+    {
+      "id": "meem-graphics",
+      "company": {
+        "ar": "Meem Graphics",
+        "en": "Meem Graphics"
+      },
+      "group": "company",
+      "startMonth": "2022-06",
+      "endMonth": "2022-10",
+      "endYear": 2022,
+      "date": {
+        "ar": "يونيو ٢٠٢٢ - أكتوبر ٢٠٢٢",
+        "en": "Jun 2022 - Oct 2022"
+      },
+      "role": {
+        "ar": "مطوّر متكامل",
+        "en": "Full Stack Developer"
+      },
+      "mode": {
+        "ar": "دوام كامل · اليمن",
+        "en": "Full-time · Yemen"
+      },
+      "description": {
+        "ar": "عملت في تطوير مشاريع ويب متكاملة ضمن بيئة خدمات رقمية. التحقت بـMeem Graphics بعد انتهاء عملي لدى BlackGem Tech، ثم انتقلت إلى NQ7GROUP.",
+        "en": "Worked as a Full Stack Developer on web projects in a digital-services environment. Joined after leaving BlackGem Tech; subsequently moved to NQ7GROUP."
+      }
+    },
+    {
+      "id": "blackgem-tech",
+      "company": {
+        "ar": "BlackGem Tech",
+        "en": "BlackGem Tech"
+      },
+      "group": "company",
+      "startMonth": "2021-11",
+      "endMonth": null,
+      "endYear": 2022,
+      "date": {
+        "ar": "نوفمبر ٢٠٢١ - ٢٠٢٢",
+        "en": "Nov 2021 - 2022"
+      },
+      "role": {
+        "ar": "مطوّر React",
+        "en": "React Developer"
+      },
+      "mode": {
+        "ar": "دوام كامل · اليمن",
+        "en": "Full-time · Yemen"
+      },
+      "description": {
+        "ar": "طوّرت واجهات ويب باستخدام React لمشاريع المواقع والبرمجيات. انتهى هذا الدور قبل التحاقي بـMeem Graphics في يونيو ٢٠٢٢؛ شهر المغادرة غير مؤكد.",
+        "en": "Developed React-based web interfaces for website and software projects. Completed this company role before joining Meem Graphics in Jun 2022; departure month not specified."
+      }
+    },
+    {
+      "id": "trust-build-for-information-technology",
+      "company": {
+        "ar": "Trust & Build for Information Technology",
+        "en": "Trust & Build for Information Technology"
+      },
+      "group": "independent",
+      "startMonth": "2024-08",
+      "endMonth": "2026-10",
+      "endYear": 2026,
+      "date": {
+        "ar": "أغسطس ٢٠٢٤ - أكتوبر ٢٠٢٦",
+        "en": "Aug 2024 - Oct 2026"
+      },
+      "role": {
+        "ar": "مطوّر ويب",
+        "en": "Web Developer"
+      },
+      "mode": {
+        "ar": "عمل مستقل · عن بُعد",
+        "en": "Freelance · Remote"
+      },
+      "description": {
+        "ar": "طوّرت مواقع ومتاجر عربية وإنجليزية متجاوبة باستخدام WordPress وElementor، وكيّفت الإضافات والتخطيط مع المتطلبات. عملت على الصيانة والتهيئة التقنية لمحركات البحث وسرعة الصفحات ومسار الشراء ودعم الاستضافة وDNS.",
+        "en": "Built responsive Arabic/English websites and storefronts using WordPress and Elementor, adapting layouts and plugins to client requirements. Handled website maintenance, technical SEO, page-speed work, shopping-flow changes, and hosting/DNS support."
+      }
+    },
+    {
+      "id": "rising-point",
+      "company": {
+        "ar": "Rising Point",
+        "en": "Rising Point"
+      },
+      "group": "independent",
+      "startMonth": "2025-05",
+      "endMonth": "2026-08",
+      "endYear": 2026,
+      "date": {
+        "ar": "مايو ٢٠٢٥ - أغسطس ٢٠٢٦",
+        "en": "May 2025 - Aug 2026"
+      },
+      "role": {
+        "ar": "مطوّر مواقع ومتاجر إلكترونية",
+        "en": "Web & E-Commerce Developer"
+      },
+      "mode": {
+        "ar": "عمل مستقل · عن بُعد",
+        "en": "Freelance · Remote"
+      },
+      "description": {
+        "ar": "طوّرت مواقع WordPress وخصّصت صفحات المنتجات والتصنيفات في سلة وصفحات الهبوط والنماذج والتكاملات. عملت على واجهات الأعمال والمحاسبة ولوحات التحكم، وعالجت أعطال المشاريع ومسارات الاستخدام العربية.",
+        "en": "Developed WordPress websites and customized Salla product/category pages, landing pages, forms and integrations. Worked on business/accounting interfaces and dashboards; resolved issues in existing projects and Arabic user flows."
+      }
+    },
+    {
+      "id": "jeetroom",
+      "company": {
+        "ar": "Jeetroom",
+        "en": "Jeetroom"
+      },
+      "group": "independent",
+      "startMonth": "2024-04",
+      "endMonth": "2024-10",
+      "endYear": 2024,
+      "date": {
+        "ar": "أبريل ٢٠٢٤ - أكتوبر ٢٠٢٤",
+        "en": "Apr 2024 - Oct 2024"
+      },
+      "role": {
+        "ar": "مطوّر Next.js",
+        "en": "Next.js Developer"
+      },
+      "mode": {
+        "ar": "دوام جزئي · عن بُعد",
+        "en": "Part-time · Remote"
+      },
+      "description": {
+        "ar": "طوّرت واجهات تطبيق ويب بـNext.js وربطت واجهات API وخدمات خارجية. عملت على وظائف الواجهة والأداء والتهيئة التقنية لمحركات البحث واستقرار التكاملات.",
+        "en": "Developed Next.js web application interfaces and connected APIs and external services. Worked on frontend functionality, performance, technical SEO and integration stability."
+      }
+    },
+    {
+      "id": "nerdo-for-it-and-multimedia-services",
+      "company": {
+        "ar": "NERDO for IT and Multimedia Services",
+        "en": "NERDO for IT and Multimedia Services"
+      },
+      "group": "independent",
+      "startMonth": "2021-05",
+      "endMonth": "2023-06",
+      "endYear": 2023,
+      "date": {
+        "ar": "مايو ٢٠٢١ - يونيو ٢٠٢٣",
+        "en": "May 2021 - Jun 2023"
+      },
+      "role": {
+        "ar": "مطوّر واجهات أمامية",
+        "en": "Front End Developer"
+      },
+      "mode": {
+        "ar": "عمل مستقل · عن بُعد",
+        "en": "Freelance · Remote"
+      },
+      "description": {
+        "ar": "قدّمت خدمات تطوير واجهات أمامية لمشاريع ويب بصفة مستقلة، بالتوازي مع بعض فترات العمل لدى الشركات.",
+        "en": "Delivered freelance frontend development services for web projects alongside company employment."
+      }
+    }
+  ],
+  "ai": {
+    "ar": "أستخدم Claude وChatGPT للمساعدة في البرمجة وتصحيح الأخطاء والنماذج الأولية، بما يشمل Vibe Coding. موقعي الشخصي مثال عملي على هذا الأسلوب في تطوير الويب.",
+    "en": "I use Claude and ChatGPT for coding assistance, debugging and prototyping, including Vibe Coding. This personal portfolio is a practical example of my AI-assisted web development workflow."
+  },
+  "coordination": {
+    "ar": "نسّقت توزيع المهام والتسليم والربط بين مطوري الواجهات والخلفية ومساهم تصميم Figma لدى NQ7GROUP؛ كان دوري تنسيق التنفيذ التقني.",
+    "en": "At NQ7GROUP I coordinated task allocation, handoffs and integration between frontend/backend developers and the Figma design contributor; my role was technical delivery coordination."
+  },
+  "commerce": {
+    "ar": "خبرة تزيد على ٤ سنوات في متاجر سلة، مع إدخال بيانات المنتجات والأسعار في سلة وWooCommerce. أملك متجر Shopify شخصيًا منذ أغسطس ٢٠٢٢.",
+    "en": "4+ years working with Salla stores, including product information and pricing entry in Salla and WooCommerce. I have owned a personal Shopify store since Aug 2022."
+  },
+  "sallaExamples": [
+    "https://aleanayih-alfakhira.com/ar",
+    "https://eliana.sa/ar",
+    "https://pharmabrand.sa/ar"
+  ],
+  "education": {
+    "degree": {
+      "ar": "بكالوريوس تقنية المعلومات",
+      "en": "Bachelor of Information Technology"
+    },
+    "institution": {
+      "ar": "الجامعة الوطنية اليمنية",
+      "en": "The National University of Yemen"
+    },
+    "year": 2021
+  },
+  "languages": {
+    "ar": "الإنجليزية — بطلاقة",
+    "en": "English — Fluent"
+  }
+}

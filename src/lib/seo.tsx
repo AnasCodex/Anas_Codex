@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { availability, bio, expertise, href, profile, text, type Locale } from "./content";
+import { availability, bio, career, expertise, href, profile, text, type Locale } from "./content";
 
 export const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL || "https://anas-codex.vercel.app"
@@ -7,20 +7,20 @@ export const siteUrl = (
 export function metadata(l: Locale, name: string, path = "", description?: string): Metadata {
   const descriptions: Record<string, [string, string]> = {
     about: [
-      "أنس ناصر، مطوّر أول للمواقع والمتاجر الإلكترونية في الرياض، بخبرة تزيد على ٥ سنوات تشمل العمل المستقل والوظائف. متاح للعمل فورًا.",
-      "Anas Naser, Senior Web & E-Commerce Developer in Riyadh, with 5+ years across freelance and company roles. Available immediately.",
+      "أنس ناصر، مطوّر مواقع ومتاجر إلكترونية في الرياض بخبرة تزيد على ٥ سنوات. تطوير ويب وتنسيق تقني ومساعدة Claude وChatGPT في البرمجة.",
+      "Anas Naser Abdulelah Salam, Web & E-Commerce Developer in Riyadh. 5+ years in web delivery, technical coordination and AI-assisted coding.",
     ],
     projects: [
       "استكشف أعمال أنس ناصر في تطوير المواقع والمتاجر والتجارب التفاعلية، مع صور وتسجيلات حقيقية وفلاتر حسب التقنية.",
       "Explore Anas Naser's websites, stores, and interactive projects through original screenshots, video walkthroughs, and technology filters.",
     ],
     expertise: [
-      "تخصصات أنس ناصر: تطوير الواجهات والمتاجر وWordPress، والتطوير بمساعدة Claude وChatGPT وVibe Coding، والتصميم باستخدام Canva وAdobe Photoshop.",
-      "Anas Naser's expertise: front-end development, WordPress, e-commerce, AI-Assisted Development with Claude and ChatGPT, Vibe Coding, Canva, and Adobe Photoshop.",
+      "تخصصات أنس ناصر: React وNext.js وWordPress، ومتاجر سلة وWooCommerce، وبيانات المنتجات والأسعار، والتنسيق التقني والتطوير بمساعدة Claude وChatGPT.",
+      "React, Next.js, WordPress, Salla and WooCommerce, product information and pricing, technical delivery coordination, and Claude/ChatGPT-assisted coding.",
     ],
     resume: [
-      "السيرة الذاتية لأنس ناصر: خبرة تزيد على ٥ سنوات تشمل العمل المستقل والوظائف. غير مرتبط بأي جهة حاليًا ومتاح للعمل فورًا. تحميل PDF بالعربية والإنجليزية.",
-      "Anas Naser's resume: 5+ years across freelance and company roles. Not currently employed or engaged with any organization; available immediately. Arabic and English PDFs.",
+      "سيرة أنس ناصر المهنية: خبرة الشركات والمشاريع المستقلة والجزئية، ونسخ PDF للتطوير بالعربية والإنجليزية ونسخة للتجارة الإلكترونية.",
+      "Anas Naser Abdulelah Salam: company roles and separate freelance/part-time projects. Download Arabic and English web development resumes and an e-commerce version.",
     ],
     contact: [
       "تواصل مع أنس ناصر لفرصة عمل أو مشروع جديد. تجد هنا البريد الإلكتروني وروابط التواصل والسيرة الذاتية.",
@@ -32,8 +32,8 @@ export function metadata(l: Locale, name: string, path = "", description?: strin
     descriptions[path]?.[l === "ar" ? 0 : 1] ||
     text(
       l,
-      "أنس ناصر — مطوّر أول للمواقع والمتاجر الإلكترونية في الرياض بخبرة تزيد على ٥ سنوات تشمل العمل المستقل والوظائف. متاح للعمل فورًا.",
-      "Anas Naser — Senior Web & E-Commerce Developer in Riyadh. 5+ years across freelance and company roles. Available immediately.",
+      "أنس ناصر — مطوّر مواقع ومتاجر إلكترونية في الرياض. خبرة تزيد على ٥ سنوات، وتنسيق تقني وتطوير بمساعدة Claude وChatGPT. متاح للمقابلات في السعودية.",
+      "Anas Naser Abdulelah Salam — Web & E-Commerce Developer in Riyadh. 5+ years, technical coordination and AI-assisted coding. Open to interviews across Saudi Arabia.",
     );
   const url = siteUrl + href(l, path);
   // Use a new URL when replacing artwork so preview caches can fetch the new image.
@@ -72,11 +72,13 @@ export function metadata(l: Locale, name: string, path = "", description?: strin
           width: 1200,
           height: 630,
           type: "image/jpeg",
-          alt: projectShare ? name : text(
-            l,
-            "ANAS CODEX · أنس ناصر، مطوّر مواقع ومتاجر إلكترونية",
-            "ANAS CODEX · Anas Naser, Web & E-Commerce Developer",
-          ),
+          alt: projectShare
+            ? name
+            : text(
+                l,
+                "ANAS CODEX · أنس ناصر، مطوّر مواقع ومتاجر إلكترونية",
+                "ANAS CODEX · Anas Naser, Web & E-Commerce Developer",
+              ),
         },
       ],
     },
@@ -104,9 +106,9 @@ export function PersonSchema() {
         "@context": "https://schema.org",
         "@type": "Person",
         "@id": `${siteUrl}/#anas`,
-        name: "Anas Naser",
-        alternateName: "Anas Codex",
-        jobTitle: "Senior Web & E-Commerce Developer",
+        name: career.name.en,
+        alternateName: [career.name.ar, "Anas Codex"],
+        jobTitle: career.title.en,
         description: `${bio("en")} ${availability("en")}`,
         knowsAbout: [
           ...expertise.flatMap((area) => area.tools),
