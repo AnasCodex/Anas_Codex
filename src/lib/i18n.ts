@@ -1,3 +1,5 @@
+import contact from "@/data/contact.json";
+
 export type Locale = "ar" | "en";
 export const categoryLabel = (category: string, locale: Locale) =>
   category === "Other" ? (locale === "ar" ? "تقنيات أخرى" : "Other") : category;
@@ -7,7 +9,8 @@ export const href = (locale: Locale, path = "") =>
 const whatsappNumber = "730110440";
 export const profile = {
   email: "anas.coding404@gmail.com",
-  phone: "+966573984094",
+  phone: `+966${contact.saudiMobile.slice(1)}`,
+  phoneDisplay: contact.saudiMobile,
   linkedin: "https://www.linkedin.com/in/anascodex",
   github: "https://github.com/AnasCodex",
   whatsappNumber,

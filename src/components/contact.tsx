@@ -168,7 +168,7 @@ export function ContactPage({ locale: l }: { locale: Locale }) {
                 {
                   icon: "phone",
                   label: text(l, "اتصال مباشر", "Call me"),
-                  name: "+966 57 398 4094",
+                  name: profile.phoneDisplay,
                   url: `tel:${profile.phone}`,
                 },
                 {

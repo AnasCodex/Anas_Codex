@@ -30,7 +30,7 @@ assert [(r["company"]["en"], r["startMonth"], r["endMonth"] or str(r["endYear"])
 assert career["roles"][3]["endMonth"] is None
 ascii_digits = str.maketrans("٠١٢٣٤٥٦٧٨٩", "0123456789")
 # This inventory comes from professional source data, not PDF/HTML rendering output.
-source_strings = [career["summary"]["ar"], career["experienceNote"]["ar"], career["commerce"]["ar"], str(career["education"]["year"]), "+966 57 398 4094", "anas.coding404@gmail.com"]
+source_strings = [career["summary"]["ar"], career["experienceNote"]["ar"], career["commerce"]["ar"], str(career["education"]["year"]), "+966 53 821 8768", "anas.coding404@gmail.com"]
 for role in career["roles"]:
     source_strings += [role["company"]["en"], role["description"]["ar"], role["startMonth"], role["endMonth"] or str(role["endYear"])]
 expected_numbers = Counter(re.findall(r"[0-9]+", "\n".join(source_strings).translate(ascii_digits)))
@@ -53,9 +53,9 @@ for name, raw in extractors.items():
     checks["15_websites_twice"] = len(re.findall(r"(?<![0-9])15(?![0-9])", raw)) == 2
     if name != "pypdf-layout":
         checks["15_associated_with_websites"] = len(re.findall(r"(?:15\s*موقع|موقع\s*15)(?![0-9])", raw)) == 2
-    checks["phone"] = "+966 57 398 4094" in raw
+    checks["phone"] = "+966 53 821 8768" in raw
     checks["email"] = "anas.coding404@gmail.com" in raw
-    checks["no_reversed_digits"] = not re.search(r"(?<![0-9])(?:51|4202|2202|1202|6202|5202|3202|4904)(?![0-9])", raw)
+    checks["no_reversed_digits"] = not re.search(r"(?<![0-9])(?:51|4202|2202|1202|6202|5202|3202|8678)(?![0-9])", raw)
     if name != "pypdf-layout":
         checks["arabic_name"] = "أنس ناصر" in raw
     positions = []
@@ -86,7 +86,7 @@ assert all(span["type"] != 3 and span.get("opacity", 1) > 0 for p in document fo
 assert all(p.get_text().strip() for p in document), "Every page needs selectable text"
 assert all(p.rect.contains(pymupdf.Rect(span["bbox"])) for p in document for span in p.get_texttrace()), "Text outside page bounds"
 selections = []
-for needle in ["15", "+966 57 398 4094", "anas.coding404@gmail.com"] + [f"{start} - {end}" for _, start, end in approved]:
+for needle in ["15", "+966 53 821 8768", "anas.coding404@gmail.com"] + [f"{start} - {end}" for _, start, end in approved]:
     copied = [page.get_textbox(rect).strip() for page in document for rect in page.search_for(needle)]
     expected_count = 2 if needle == "15" else 1
     assert copied == [needle] * expected_count, ("Selection/copy mismatch", needle, copied)

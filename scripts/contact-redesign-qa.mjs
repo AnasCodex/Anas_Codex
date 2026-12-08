@@ -36,7 +36,9 @@ try {
         await expect(contact.locator(".form-setup")).toHaveCount(0);
         await expect(contact.locator(".form-notice")).toBeEmpty();
         if (variant === "page") {
-          await expect(contact.locator('a[href="tel:+966573984094"]')).toHaveCount(1);
+          const phone = contact.locator('a[href="tel:+966538218768"]');
+          await expect(phone).toHaveCount(1);
+          await expect(phone).toContainText("0538218768");
           await expect(contact.locator(`a[href="${whatsapp}"]`)).toContainText("730110440");
           await expect(contact.locator(`a[href="${base.replace(origin, "")}resume/"]`)).toHaveCount(
             1,

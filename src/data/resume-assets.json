@@ -2,16 +2,16 @@
   "AR": {
     "source": "Arabic CV from approved career data; isolated ASCII numbers and unambiguous date ranges",
     "path": "/resume/Anas_Naser_CV_AR.pdf",
-    "sha256": "6868d566ccff81e3a84ebc5345a7feeed4c7bc6b14a7b95b56182797cb2d7279"
+    "sha256": "b5ef2d02b3e451af5e3ea8f427dfb205b449d5d6c9d10700008a9e4985332bb6"
   },
   "EN": {
-    "source": "Anas_Naser_Abdulelah_Salam_Web_Developer_CV.pdf",
+    "source": "Approved Web Developer CV with updated Saudi contact number",
     "path": "/resume/Anas_Naser_CV_EN.pdf",
-    "sha256": "08739ec9c3d03b93657931f0a0513ab2cfd5e91bef4b99b1d76829b54ab16e88"
+    "sha256": "fc0c3bb0596ddda46dec1e5af8669ccdd13b0aea22fc5456aaf18df753806d19"
   },
   "ECOMMERCE_EN": {
-    "source": "Anas_Naser_Abdulelah_Salam_Ecommerce_CV.pdf",
+    "source": "Approved E-Commerce CV with updated Saudi contact number",
     "path": "/resume/Anas_Naser_Ecommerce_CV_EN.pdf",
-    "sha256": "ea8b1b5c474431e7a7d9c4b34bd41916cd2e2addcd7eea6fd3907918e1b7a239"
+    "sha256": "d17fcaefacf74a78ea1479916586fd53dac682e2d0ea592e594b1f39f758e6a7"
   }
 }
